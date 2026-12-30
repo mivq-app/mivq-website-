@@ -5383,6 +5383,10 @@ const FRIENDSHIP_BADGE_IMAGES = {"friend_lv1":"data:image/webp;base64,UklGRjKIAA
       showAlert("স্বাগতম!", `${userName}, আড্ডা ঘরে আপনাকে স্বাগতম!`, "🎉");
     }
 
+    // Expose the in-app login transition for the Supabase OAuth callback
+    // handler, which runs in a separate script scope.
+    window.MIVQApplyLoggedInUserState = applyLoggedInUserState;
+
     function doLogin() {
       const nameVal = document.getElementById("login-name")?.value || "";
       const phoneVal = sanitizeText(document.getElementById("login-phone")?.value || "", 15);
@@ -7824,8 +7828,8 @@ window.MIVQ_CONFIG = window.MIVQ_CONFIG || {
       (user.email ? user.email.split("@")[0] : "মামুন");
     restoredUserId = user.id;
     try {
-      if (typeof applyLoggedInUserState === "function") {
-        applyLoggedInUserState(displayName);
+      if (typeof window.MIVQApplyLoggedInUserState === "function") {
+        window.MIVQApplyLoggedInUserState(displayName);
       } else {
         // If the app UI is still initializing, retry after it becomes available.
         restoredUserId = null;
